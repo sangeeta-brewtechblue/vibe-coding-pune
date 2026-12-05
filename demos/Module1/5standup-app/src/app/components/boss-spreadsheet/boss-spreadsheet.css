@@ -1,0 +1,171 @@
+.excel-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  background: #c0c0c0;
+  color: #000000;
+  font-family: 'Tahoma', 'MS Sans Serif', Arial, sans-serif;
+  font-size: 12px;
+}
+
+.excel-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  background: #000080;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.excel-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.excel-close-btn {
+  flex-shrink: 0;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  cursor: pointer;
+}
+
+.excel-menubar {
+  display: flex;
+  gap: 14px;
+  padding: 4px 10px;
+  border-bottom: 1px solid #808080;
+}
+
+.excel-formulabar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-top: 1px solid #ffffff;
+  border-bottom: 1px solid #808080;
+}
+
+.cell-ref,
+.formula-input {
+  background: #ffffff;
+  border: 1px inset #808080;
+  padding: 2px 6px;
+  font-family: 'Courier New', monospace;
+}
+
+.cell-ref {
+  min-width: 48px;
+  text-align: center;
+}
+
+.fx-label {
+  font-style: italic;
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+.formula-input {
+  flex: 1;
+}
+
+.excel-grid-wrap {
+  flex: 1;
+  overflow: auto;
+  background: #ffffff;
+}
+
+.excel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.excel-table th,
+.excel-table td {
+  border: 1px solid #d4d4d4;
+  padding: 5px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.excel-table th {
+  background: #e5e5e5;
+  text-align: center;
+  font-weight: 600;
+  border-color: #808080;
+}
+
+.row-num-col,
+.row-num {
+  width: 38px;
+  background: #e5e5e5;
+  text-align: center !important;
+  border-color: #808080 !important;
+}
+
+.header-row td {
+  font-weight: 700;
+  background: #f3f3f3;
+}
+
+.total-row td {
+  font-weight: 700;
+  border-top: 2px solid #000000;
+  background: #f8fafc;
+}
+
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.active-cell {
+  outline: 2px solid #000000;
+  outline-offset: -2px;
+}
+
+.excel-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: #c0c0c0;
+  border-top: 1px solid #808080;
+}
+
+.sheet-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.sheet-tab {
+  padding: 2px 10px;
+  background: #b0b0b0;
+  border: 1px solid #808080;
+}
+
+.sheet-tab.active {
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.resume-btn {
+  padding: 2px 10px;
+  font-size: 11px;
+  color: #000000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  cursor: pointer;
+}

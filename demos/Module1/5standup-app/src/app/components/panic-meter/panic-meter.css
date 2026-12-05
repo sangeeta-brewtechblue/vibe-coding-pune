@@ -1,0 +1,122 @@
+.panic-meter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-default);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.panic-meter[data-level='calm'] {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.panic-meter[data-level='sweating'] {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.panic-meter[data-level='elevated'] {
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.panic-meter[data-level='critical'] {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.panic-meter.shaking {
+  animation: gentle-shake 0.55s ease-in-out infinite;
+}
+
+@keyframes gentle-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-0.4deg);
+  }
+  40% {
+    transform: translate3d(1.5px, 0, 0) rotate(0.4deg);
+  }
+  60% {
+    transform: translate3d(-1.2px, 0, 0) rotate(-0.3deg);
+  }
+  80% {
+    transform: translate3d(1.2px, 0, 0) rotate(0.3deg);
+  }
+}
+
+.gauge-dial {
+  position: relative;
+  width: 78px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.gauge-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gauge-track {
+  stroke: rgba(15, 23, 42, 0.1);
+}
+
+.gauge-fill {
+  transition:
+    stroke-dashoffset 0.25s ease,
+    stroke 0.25s ease;
+}
+
+.gauge-percent {
+  position: absolute;
+  bottom: 0;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.gauge-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gauge-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gauge-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.gauge-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.gauge-sublabel {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}

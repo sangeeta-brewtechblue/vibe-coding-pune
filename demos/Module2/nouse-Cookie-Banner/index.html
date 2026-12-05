@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accept Cookies Popup Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="demo-card">
+      <span class="badge">Cookie Consent Demo</span>
+      <h1>Welcome to the Site</h1>
+      <p>
+        This page demonstrates an accessible, persistent <strong>Accept Cookies</strong>
+        popup with granular preference controls.
+      </p>
+
+      <div class="status-panel" aria-live="polite">
+        <h2>Current Consent Status</h2>
+        <p id="consent-summary">No preference saved yet.</p>
+      </div>
+
+      <div class="demo-actions">
+        <button type="button" id="open-preferences-btn" class="btn btn-secondary">
+          Manage Cookie Settings
+        </button>
+        <button type="button" id="reset-consent-btn" class="btn btn-ghost">
+          Reset Consent &amp; Show Popup
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accept Cookies Popup -->
+  <aside
+    id="cookie-popup"
+    class="cookie-popup"
+    role="dialog"
+    aria-labelledby="cookie-popup-title"
+    aria-describedby="cookie-popup-desc"
+    hidden
+  >
+    <div class="cookie-popup__header">
+      <span class="cookie-popup__icon" aria-hidden="true">🍪</span>
+      <h2 id="cookie-popup-title">We value your privacy</h2>
+    </div>
+
+    <p id="cookie-popup-desc" class="cookie-popup__desc">
+      We use cookies to enhance your browsing experience, analyze site traffic,
+      and personalize content. You can accept all cookies, reject non-essential
+      cookies, or customize your preferences.
+    </p>
+
+    <div id="cookie-preferences" class="cookie-preferences" hidden>
+      <div class="preference-item">
+        <div class="preference-item__info">
+          <span class="preference-item__title">Essential Cookies</span>
+          <span class="preference-item__desc">Required for basic site functionality.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked disabled aria-label="Essential Cookies (always active)" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="preference-item">
+        <div class="preference-item__info">
+          <label for="toggle-analytics" class="preference-item__title">Analytics Cookies</label>
+          <span class="preference-item__desc">Help us understand how visitors interact with the site.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-analytics" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="preference-item">
+        <div class="preference-item__info">
+          <label for="toggle-marketing" class="preference-item__title">Marketing Cookies</label>
+          <span class="preference-item__desc">Used to deliver relevant ads and measure campaigns.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-marketing" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="cookie-popup__actions">
+      <button type="button" id="accept-all-btn" class="btn btn-primary">
+        Accept All
+      </button>
+      <button type="button" id="reject-btn" class="btn btn-secondary">
+        Reject Non-Essential
+      </button>
+      <button type="button" id="customize-btn" class="btn btn-ghost" aria-expanded="false">
+        Customize
+      </button>
+      <button type="button" id="save-prefs-btn" class="btn btn-primary" hidden>
+        Save Preferences
+      </button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

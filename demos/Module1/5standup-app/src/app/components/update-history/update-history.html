@@ -1,0 +1,67 @@
+<section class="card history-card">
+  <div class="card-header history-header">
+    <div class="title-row">
+      <h2 class="card-title">History</h2>
+      <span class="count-pill">{{ items().length }}</span>
+    </div>
+
+    @if (items().length > 0) {
+      <button type="button" class="clear-btn" (click)="clearAll.emit()">
+        Clear all
+      </button>
+    }
+  </div>
+
+  @if (items().length > 0) {
+    <ul class="history-list" aria-label="Generated updates history">
+      @for (entry of items(); track entry.id) {
+        <li
+          class="history-item"
+          [class.active]="activeId() === entry.id"
+          (click)="selectItem.emit(entry.id)"
+        >
+          <div class="item-top">
+            <span class="item-task">{{ entry.taskName }}</span>
+            <span class="item-time">{{ entry.createdAt | date: 'shortTime' }}</span>
+          </div>
+
+          <p class="item-message">{{ entry.message }}</p>
+
+          <div class="item-footer">
+            <div class="item-tags">
+              <span class="meta-badge category-badge">{{ entry.blockerCategory }}</span>
+              <span class="meta-badge delay-badge" [attr.data-tone]="entry.severity">
+                {{ entry.daysDelayed }}d
+              </span>
+              @if (vibeLabel(entry.vibeMode); as label) {
+                <span class="meta-badge vibe-badge">{{ label }}</span>
+              }
+            </div>
+
+            <div class="item-actions">
+              <button
+                type="button"
+                class="icon-btn"
+                [class.copied]="copiedId() === entry.id"
+                [attr.aria-label]="'Copy update for ' + entry.taskName"
+                (click)="copyEntry($event, entry)"
+              >
+                {{ copiedId() === entry.id ? 'Copied' : 'Copy' }}
+              </button>
+              <button
+                type="button"
+                class="icon-btn delete-btn"
+                [attr.aria-label]="'Remove update for ' + entry.taskName"
+                (click)="removeEntry($event, entry.id)"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="history-empty">Generated standup updates will appear here.</p>
+  }
+</section>

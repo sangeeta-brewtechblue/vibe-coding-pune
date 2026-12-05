@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting Room Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="layout">
+      <section class="card" aria-labelledby="booking-title">
+        <header class="card__header">
+          <h1 id="booking-title">Book a Meeting Room</h1>
+          <p>Select a room, date, start time, and end time.</p>
+        </header>
+
+        <div id="booking-alert" class="alert" role="status" aria-live="polite" hidden></div>
+
+        <form id="booking-form" novalidate>
+          <div class="field">
+            <label for="meeting-title">Meeting title</label>
+            <input
+              type="text"
+              id="meeting-title"
+              name="title"
+              placeholder="e.g. Sprint Planning"
+              required
+              aria-describedby="meeting-title-error"
+            />
+            <p id="meeting-title-error" class="error-msg" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="room-select">Meeting room</label>
+            <select id="room-select" name="room" required aria-describedby="room-select-error">
+              <option value="">Select a room...</option>
+              <option value="Conference Room A (12 seats)">Conference Room A (12 seats)</option>
+              <option value="Boardroom B (20 seats)">Boardroom B (20 seats)</option>
+              <option value="Huddle Space C (4 seats)">Huddle Space C (4 seats)</option>
+              <option value="Training Room D (30 seats)">Training Room D (30 seats)</option>
+            </select>
+            <p id="room-select-error" class="error-msg" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="booking-date">Date</label>
+            <input
+              type="date"
+              id="booking-date"
+              name="date"
+              required
+              aria-describedby="booking-date-error"
+            />
+            <p id="booking-date-error" class="error-msg" aria-live="polite"></p>
+          </div>
+
+          <div class="time-grid">
+            <div class="field">
+              <label for="start-time">Start time</label>
+              <input
+                type="time"
+                id="start-time"
+                name="startTime"
+                required
+                aria-describedby="start-time-error"
+              />
+              <p id="start-time-error" class="error-msg" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="end-time">End time</label>
+              <input
+                type="time"
+                id="end-time"
+                name="endTime"
+                required
+                aria-describedby="end-time-error"
+              />
+              <p id="end-time-error" class="error-msg" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <p id="duration-preview" class="duration-preview">Duration: --</p>
+
+          <button type="submit" id="submit-btn" class="btn-submit" disabled>Confirm Booking</button>
+        </form>
+      </section>
+
+      <aside class="card bookings-card" aria-labelledby="bookings-heading">
+        <h2 id="bookings-heading">Scheduled Bookings</h2>
+        <p class="bookings-subtitle">Overlapping slots in the same room are blocked.</p>
+        <ul id="bookings-list" class="bookings-list"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <script src="bookingService.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

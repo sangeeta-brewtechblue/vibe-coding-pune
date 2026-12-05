@@ -1,0 +1,93 @@
+<div class="app-shell" [hidden]="standup.bossMode()">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">Standup Helper</h1>
+          <p class="brand-subtitle">Concise Scrum status updates in seconds</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="theme-switcher" role="group" aria-label="Theme switcher">
+          <button
+            type="button"
+            class="theme-btn"
+            [class.active]="standup.theme() === 'modern'"
+            [attr.aria-pressed]="standup.theme() === 'modern'"
+            (click)="standup.setTheme('modern')"
+          >
+            Modern Clean
+          </button>
+          <button
+            type="button"
+            class="theme-btn"
+            [class.active]="standup.theme() === 'retro90s'"
+            [attr.aria-pressed]="standup.theme() === 'retro90s'"
+            (click)="standup.setTheme('retro90s')"
+          >
+            90s Panic Mode
+          </button>
+        </div>
+
+        <div class="topbar-meta">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ standup.totalCount() }} saved</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="workspace-grid">
+      <div class="col-left">
+        <app-standup-form (generate)="onGenerate($event)" />
+      </div>
+
+      <div class="col-right">
+        <app-status-preview
+          [update]="standup.activeUpdate()"
+          [deploying]="standup.isDeploying()"
+          [deployProgress]="standup.deployProgress()"
+        />
+        <app-update-history
+          [items]="standup.history()"
+          [activeId]="standup.activeId()"
+          (selectItem)="standup.selectUpdate($event)"
+          (deleteItem)="standup.deleteUpdate($event)"
+          (clearAll)="standup.clearHistory()"
+        />
+      </div>
+    </div>
+  </main>
+
+  @if (standup.theme() === 'retro90s') {
+    <button
+      type="button"
+      class="boss-panic-btn"
+      (click)="standup.activateBossMode()"
+    >
+      <span class="boss-icon" aria-hidden="true">!</span>
+      <span>Boss Approaching</span>
+    </button>
+  }
+</div>
+
+@if (standup.bossMode()) {
+  <app-boss-spreadsheet (exit)="standup.exitBossMode()" />
+}

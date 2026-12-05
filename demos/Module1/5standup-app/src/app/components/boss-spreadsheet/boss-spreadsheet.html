@@ -1,0 +1,77 @@
+<div class="excel-screen" role="region" aria-label="Quarterly Financial Spreadsheet">
+  <div class="excel-titlebar">
+    <span class="excel-title">Microsoft Excel - Q4_FY26_Enterprise_KPI_Rollup.xls</span>
+    <button
+      type="button"
+      class="excel-close-btn"
+      title="Return to Standup Helper (Esc)"
+      (click)="exit.emit()"
+    >
+      X
+    </button>
+  </div>
+
+  <div class="excel-menubar" aria-hidden="true">
+    <span>File</span>
+    <span>Edit</span>
+    <span>View</span>
+    <span>Insert</span>
+    <span>Format</span>
+    <span>Tools</span>
+    <span>Data</span>
+    <span>Window</span>
+    <span>Help</span>
+  </div>
+
+  <div class="excel-formulabar">
+    <span class="cell-ref">D12</span>
+    <span class="fx-label">fx</span>
+    <span class="formula-input">=SUM(D2:D12)*1.028</span>
+  </div>
+
+  <div class="excel-grid-wrap">
+    <table class="excel-table">
+      <thead>
+        <tr>
+          <th class="row-num-col"></th>
+          @for (col of columns; track col) {
+            <th>{{ col }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="header-row">
+          <td class="row-num">1</td>
+          <td>Line Item</td>
+          <td>Cost Center</td>
+          <td>Q3 Actual</td>
+          <td>Q4 Forecast</td>
+          <td>Variance</td>
+          <td>Audit Status</td>
+        </tr>
+        @for (row of rows; track row.label; let idx = $index) {
+          <tr [class.total-row]="idx === rows.length - 1">
+            <td class="row-num">{{ idx + 2 }}</td>
+            <td>{{ row.label }}</td>
+            <td>{{ row.dept }}</td>
+            <td class="num">{{ row.q3 }}</td>
+            <td class="num" [class.active-cell]="idx === 10">{{ row.q4 }}</td>
+            <td class="num">{{ row.variance }}</td>
+            <td>{{ row.status }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="excel-statusbar">
+    <div class="sheet-tabs" aria-hidden="true">
+      <span class="sheet-tab active">Q4_Rollup</span>
+      <span class="sheet-tab">Variance_Pivot</span>
+      <span class="sheet-tab">Compliance_Log</span>
+    </div>
+    <button type="button" class="resume-btn" (click)="exit.emit()">
+      Return to App (Esc)
+    </button>
+  </div>
+</div>

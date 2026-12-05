@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Total Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="calc-title">
+      <header class="card__header">
+        <div>
+          <h1 id="calc-title">Invoice Total Calculator</h1>
+          <p>Add line items, apply a discount, and calculate GST.</p>
+        </div>
+        <button type="button" id="add-item-btn" class="btn btn-primary">+ Add Item</button>
+      </header>
+
+      <div class="table-wrap">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th class="num">Qty</th>
+              <th class="num">Unit Price</th>
+              <th class="num">Line Total</th>
+              <th class="action"></th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="discount-value">Discount</label>
+          <div class="input-row">
+            <input type="number" id="discount-value" min="0" step="0.01" value="10" />
+            <select id="discount-type" aria-label="Discount type">
+              <option value="percent" selected>%</option>
+              <option value="fixed">Fixed ($)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="gst-rate">GST Rate (%)</label>
+          <div class="input-row">
+            <input type="number" id="gst-rate" min="0" max="100" step="0.1" value="18" />
+          </div>
+        </div>
+      </div>
+
+      <section class="summary" aria-label="Invoice Summary">
+        <div class="summary__row">
+          <span>Subtotal</span>
+          <span id="subtotal-val">$0.00</span>
+        </div>
+        <div class="summary__row">
+          <span>Discount</span>
+          <span id="discount-val">-$0.00</span>
+        </div>
+        <div class="summary__row">
+          <span>Taxable Amount</span>
+          <span id="taxable-val">$0.00</span>
+        </div>
+        <div class="summary__row">
+          <span id="gst-label">GST (18%)</span>
+          <span id="gst-val">$0.00</span>
+        </div>
+        <div class="summary__row summary__row--total">
+          <span>Grand Total</span>
+          <span id="total-val">$0.00</span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<form class="card form-card" (submit)="onSubmit($event)" novalidate>
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Status Inputs</h2>
+      <p class="card-subtitle">Describe the blocker to draft a Scrum-ready standup note.</p>
+    </div>
+  </div>
+
+  <div class="field-group">
+    <label class="field-label" for="task-name-input">Task Name</label>
+    <input
+      id="task-name-input"
+      type="text"
+      class="text-input"
+      [class.input-error]="showError()"
+      placeholder="e.g., OAuth2 token refresh migration"
+      autocomplete="off"
+      [value]="taskName()"
+      (input)="onTaskInput($event)"
+      [attr.aria-invalid]="showError()"
+      aria-describedby="task-name-error"
+    />
+    @if (showError()) {
+      <p id="task-name-error" class="error-text" role="alert">
+        Enter a task name to generate a status update.
+      </p>
+    }
+  </div>
+
+  <div class="field-group">
+    <div class="slider-header">
+      <label class="field-label" for="days-delayed-slider">Days Delayed</label>
+      <div class="delay-badges">
+        <span class="meta-badge delay-badge" [attr.data-tone]="severityInfo().tone">
+          {{ severityInfo().label }}
+        </span>
+        <span class="delay-value">{{ delayLabel() }}</span>
+      </div>
+    </div>
+
+    <div class="slider-wrap">
+      <input
+        id="days-delayed-slider"
+        type="range"
+        class="range-slider"
+        min="1"
+        max="10"
+        step="1"
+        [value]="daysDelayed()"
+        (input)="onDaysChange($event)"
+        [style.--progress.%]="sliderProgress()"
+      />
+      <div class="slider-ticks" aria-hidden="true">
+        <span>1d</span>
+        <span>5d</span>
+        <span>10d</span>
+      </div>
+    </div>
+
+    <app-panic-meter [daysDelayed]="daysDelayed()" />
+  </div>
+
+  <div class="field-group">
+    <span id="blocker-category-label" class="field-label">Blocker Category</span>
+    <div
+      class="category-grid"
+      role="radiogroup"
+      aria-labelledby="blocker-category-label"
+    >
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          role="radio"
+          class="category-pill"
+          [class.selected]="blockerCategory() === category"
+          [attr.aria-checked]="blockerCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          <span class="category-name">{{ category }}</span>
+          <span class="category-hint">{{ categoryHints[category] }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="vibe-section">
+    <div class="vibe-header">
+      <div>
+        <span id="vibe-mode-label" class="field-label">Vibe Mode</span>
+        <p class="vibe-subtitle">
+          {{ vibeEnabled() ? 'Custom tone active' : 'Off — using standard Scrum tone' }}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        role="switch"
+        class="switch-btn"
+        [class.on]="vibeEnabled()"
+        [attr.aria-checked]="vibeEnabled()"
+        aria-labelledby="vibe-mode-label"
+        (click)="toggleVibeMode()"
+      >
+        <span class="switch-thumb"></span>
+      </button>
+    </div>
+
+    <div
+      class="vibe-modes"
+      [class.muted]="!vibeEnabled()"
+      role="radiogroup"
+      aria-label="Vibe Mode style"
+    >
+      @for (mode of vibeModes; track mode.id) {
+        <button
+          type="button"
+          role="radio"
+          class="vibe-pill"
+          [class.selected]="vibeEnabled() && selectedVibe() === mode.id"
+          [attr.aria-checked]="vibeEnabled() && selectedVibe() === mode.id"
+          (click)="selectVibeMode(mode.id)"
+        >
+          <span class="vibe-name">{{ mode.label }}</span>
+          <span class="vibe-hint">{{ mode.hint }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <button type="submit" class="generate-btn">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+    </svg>
+    <span>Generate Status Update</span>
+  </button>
+</form>

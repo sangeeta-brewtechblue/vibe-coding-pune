@@ -1,0 +1,40 @@
+<div
+  class="panic-meter"
+  [class.shaking]="isPanicking()"
+  [attr.data-level]="gaugeState().level"
+  role="status"
+  [attr.aria-label]="'Panic Meter: ' + gaugeState().label + ' (' + percentage() + '%)'"
+>
+  <div class="gauge-dial">
+    <svg viewBox="0 0 110 64" class="gauge-svg" aria-hidden="true">
+      <path
+        class="gauge-track"
+        d="M 10 56 A 45 45 0 0 1 100 56"
+        fill="none"
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+      <path
+        class="gauge-fill"
+        d="M 10 56 A 45 45 0 0 1 100 56"
+        fill="none"
+        stroke-width="9"
+        stroke-linecap="round"
+        [attr.stroke]="gaugeState().color"
+        [attr.stroke-dasharray]="arcLength"
+        [attr.stroke-dashoffset]="dashOffset()"
+      />
+    </svg>
+    <span class="gauge-percent">{{ percentage() }}%</span>
+  </div>
+
+  <div class="gauge-info">
+    <div class="gauge-title-row">
+      <span class="gauge-title">Panic Meter</span>
+      <span class="gauge-badge" [style.color]="gaugeState().color">
+        {{ gaugeState().label }}
+      </span>
+    </div>
+    <p class="gauge-sublabel">{{ gaugeState().sublabel }}</p>
+  </div>
+</div>

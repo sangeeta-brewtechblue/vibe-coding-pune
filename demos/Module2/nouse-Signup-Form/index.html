@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up Form</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="signup-title">
+      <header class="card__header">
+        <h1 id="signup-title">Create your account</h1>
+        <p>Fill in your details below to get started.</p>
+      </header>
+
+      <div id="form-success" class="alert alert--success" role="status" aria-live="polite" hidden>
+        Account created successfully! Welcome aboard.
+      </div>
+
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            autocomplete="name"
+            placeholder="Jane Doe"
+            required
+            aria-describedby="full-name-error"
+          />
+          <p id="full-name-error" class="error-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="jane@example.com"
+            required
+            aria-describedby="email-error"
+          />
+          <p id="email-error" class="error-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="new-password"
+              placeholder="At least 8 characters"
+              required
+              aria-describedby="password-hint password-error"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+          <div class="strength" aria-hidden="true">
+            <div id="strength-bar" class="strength__bar"></div>
+          </div>
+          <p id="password-hint" class="hint">
+            Use 8+ characters with uppercase, lowercase, a number, and a symbol.
+          </p>
+          <p id="password-error" class="error-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="confirm-password">Confirm password</label>
+          <div class="input-group">
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirmPassword"
+              autocomplete="new-password"
+              placeholder="Re-enter your password"
+              required
+              aria-describedby="confirm-password-error"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="confirm-password"
+              aria-label="Show confirm password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+          <p id="confirm-password-error" class="error-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="field field--checkbox">
+          <label class="checkbox-label">
+            <input type="checkbox" id="terms" name="terms" required aria-describedby="terms-error" />
+            <span>I agree to the <a href="#terms" onclick="return false;">Terms of Service</a> and <a href="#privacy" onclick="return false;">Privacy Policy</a>.</span>
+          </label>
+          <p id="terms-error" class="error-msg" aria-live="polite"></p>
+        </div>
+
+        <button type="submit" class="btn-submit">Sign Up</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
